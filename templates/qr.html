@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Guest Check-In QR Code</h1>
+<p>Print this and place it inside Ilitha Cove so guests can scan it to open the check-in/check-out checklist.</p>
+
+<div style="background:#fff; padding:40px; border-radius:12px; display:inline-block; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+<img src="{{ url_for('guest_qr') }}" alt="Guest QR Code" style="width:280px; height:280px;">
+<h2 style="margin-top:20px;">ILITHA COVE</h2>
+<p style="color:#555;">Scan to complete your check-in/check-out checklist</p>
+</div>
+
+<p style="margin-top:30px;">
+<a href="{{ url_for('guest_qr') }}" download="ilitha_cove_qr.png" class="pdf-btn">⬇ Download QR Code</a>
+</p>
+{% endblock %}

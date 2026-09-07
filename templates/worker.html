@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Worker Cleaning & Inspection Report</h1>
+<form method="post" enctype="multipart/form-data" class="form">
+<div class="grid">
+<label>Guest Name<input required name="guest_name"></label>
+<label>Worker / Cleaner<input required name="worker_name"></label>
+<label>Checkout Date<input type="date" required name="checkout_date"></label>
+<label>Inspection Date<input type="date" required name="inspection_date"></label>
+<label>Start Time<input type="time" name="start_time"></label>
+<label>End Time<input type="time" name="end_time"></label>
+</div>
+
+{% set current_area = "" %}
+{% for ai, ji, area, item in checklist %}
+{% if area != current_area %}
+<h2 class="section">{{ area }}</h2>
+{% set current_area = area %}
+{% endif %}
+<div class="item">
+<strong>{{ item }}</strong>
+
+<div class="radio-group">
+<span class="radio-label">Condition</span>
+<div class="pill-options">
+{% for opt in ["Good","Fair","Damaged","Missing","N/A"] %}
+<label class="pill">
+<input type="radio" name="item_{{ ai }}_{{ ji }}_condition" value="{{ opt }}" required>
+<span>{{ opt }}</span>
+</label>
+{% endfor %}
+</div>
+</div>
+
+<div class="radio-group">
+<span class="radio-label">Present?</span>
+<div class="pill-options">
+{% for opt in ["Yes","No"] %}
+<label class="pill">
+<input type="radio" name="item_{{ ai }}_{{ ji }}_present" value="{{ opt }}">
+<span>{{ opt }}</span>
+</label>
+{% endfor %}
+</div>
+</div>
+
+<div class="radio-group">
+<span class="radio-label">Cleaned?</span>
+<div class="pill-options">
+{% for opt in ["Yes","No","N/A"] %}
+<label class="pill">
+<input type="radio" name="item_{{ ai }}_{{ ji }}_cleaned" value="{{ opt }}">
+<span>{{ opt }}</span>
+</label>
+{% endfor %}
+</div>
+</div>
+
+<label>Notes<input name="item_{{ ai }}_{{ ji }}_issue" placeholder="Damage, maintenance or notes"></label>
+<label>Photo<input type="file" accept="image/*" capture="environment" name="item_{{ ai }}_{{ ji }}_photo"></label>
+</div>
+{% endfor %}
+
+<div class="grid">
+<label>Overall Condition<select name="overall_condition"><option>Excellent</option><option>Good</option><option>Needs Attention</option><option>Major Issue</option></select></label>
+<label>Damage Reported<select name="damage_reported"><option>No</option><option>Yes</option></select></label>
+<label>Missing Items<select name="missing_items"><option>No</option><option>Yes</option></select></label>
+<label>Maintenance Required<select name="maintenance_required"><option>No</option><option>Yes</option></select></label>
+</div>
+<label>General Comments<textarea name="comments"></textarea></label>
+<label>Worker Signature (type full name)<input required name="signature"></label>
+<button type="submit">Submit Worker Report</button>
+</form>
+{% endblock %}

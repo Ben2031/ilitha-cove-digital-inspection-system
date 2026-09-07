@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    font-family: Helvetica, Arial, sans-serif;
+    color: #1A1A1A;
+    font-size: 11px;
+  }
+  h1 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 16px;
+  }
+  .summary p {
+    margin: 2px 0;
+    font-size: 11px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+  th {
+    background-color: #1A1A1A;
+    color: #fff;
+    padding: 6px;
+    font-size: 10px;
+    text-align: left;
+  }
+  td {
+    padding: 6px;
+    border-bottom: 1px solid #ddd;
+    font-size: 10px;
+    vertical-align: top;
+  }
+  img.thumb {
+    width: 50px;
+    height: 50px;
+  }
+</style>
+</head>
+<body>
+
+<h1>ILITHA COVE</h1>
+<div class="subtitle">Inspection Report #{{ inspection.id }} &mdash; 76 Abalone Place, Cove Rock</div>
+
+<div class="summary">
+<p><b>Type:</b> {{ inspection.inspection_type }}</p>
+<p><b>Guest:</b> {{ inspection.guest_name }}</p>
+<p><b>Worker:</b> {{ inspection.worker_name or '-' }}</p>
+<p><b>Overall Condition:</b> {{ inspection.overall_condition or '-' }}</p>
+<p><b>Damage:</b> {{ inspection.damage_reported }} &nbsp; <b>Missing:</b> {{ inspection.missing_items }} &nbsp; <b>Maintenance:</b> {{ inspection.maintenance_required }}</p>
+<p><b>Comments:</b> {{ inspection.comments or '-' }}</p>
+<p><b>Signature:</b> {{ inspection.signature or '-' }}</p>
+</div>
+
+<table>
+<thead>
+<tr><th>Area</th><th>Item</th><th>Condition</th><th>Present</th><th>Cleaned</th><th>Notes</th><th>Photo</th></tr>
+</thead>
+<tbody>
+{% for x in items %}
+<tr>
+<td>{{ x.area }}</td>
+<td>{{ x.item }}</td>
+<td>{{ x.condition_status or '-' }}</td>
+<td>{{ x.present_status or '-' }}</td>
+<td>{{ x.cleaned_status or '-' }}</td>
+<td>{{ x.issue_description or '-' }}</td>
+<td>
+{% if x.photo_path %}
+<img class="thumb" src="{{ x.photo_path }}">
+{% else %}
+-
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+</body>
+</html>

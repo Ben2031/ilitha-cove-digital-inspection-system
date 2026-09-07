@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Owner Dashboard</h1>
+<p><a href="{{ url_for('guest_qr_page') }}" class="pdf-btn">📱 Guest Check-In QR Code</a></p>
+<table>
+<thead><tr><th>ID</th><th>Type</th><th>Guest</th><th>Date</th><th>Worker</th><th>Status</th><th>Report</th></tr></thead>
+<tbody>
+{% for x in inspections %}
+<tr>
+<td>{{ x.id }}</td>
+<td>{{ x.inspection_type }}</td>
+<td>{{ x.guest_name }}</td>
+<td>{{ x.created_at }}</td>
+<td>{{ x.worker_name or '-' }}</td>
+<td>{{ x.overall_condition or '-' }}</td>
+<td><a class="button small" href="{{ url_for('report', inspection_id=x.id) }}">View</a></td>
+</tr>
+{% else %}
+<tr><td colspan="7">No reports yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

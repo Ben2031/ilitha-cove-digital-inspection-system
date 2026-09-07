@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Ilitha Cove Digital Inspection System</h1>
+  <p>76 Abalone Place, Cove Rock</p>
+  <div class="cards">
+    <a class="card" href="{{ url_for('guest') }}"><h2>Guest Checklist</h2><p>Check in and check out condition.</p></a>
+    <a class="card" href="{{ url_for('worker') }}"><h2>Worker Report</h2><p>Cleaning, condition, damage and maintenance.</p></a>
+    <a class="card" href="{{ url_for('dashboard') }}"><h2>Owner Dashboard</h2><p>View submitted reports and inspection history.</p></a>
+  </div>
+</section>
+{% endblock %}

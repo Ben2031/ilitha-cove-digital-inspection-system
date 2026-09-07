@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Inspection Report #{{ inspection.id }}</h1>
+<p><a href="{{ url_for('report_pdf', inspection_id=inspection.id) }}" class="pdf-btn">📄 Download PDF</a></p>
+<div class="summary">
+<p><b>Type:</b> {{ inspection.inspection_type }}</p>
+<p><b>Guest:</b> {{ inspection.guest_name }}</p>
+<p><b>Worker:</b> {{ inspection.worker_name or '-' }}</p>
+<p><b>Overall condition:</b> {{ inspection.overall_condition or '-' }}</p>
+<p><b>Damage:</b> {{ inspection.damage_reported }} | <b>Missing:</b> {{ inspection.missing_items }} | <b>Maintenance:</b> {{ inspection.maintenance_required }}</p>
+</div>
+<table>
+<thead><tr><th>Area</th><th>Item</th><th>Condition</th><th>Present</th><th>Cleaned</th><th>Notes</th><th>Photo</th></tr></thead>
+<tbody>
+{% for x in items %}
+<tr>
+<td>{{ x.area }}</td>
+<td>{{ x.item }}</td>
+<td>{{ x.condition_status or '-' }}</td>
+<td>{{ x.present_status or '-' }}</td>
+<td>{{ x.cleaned_status or '-' }}</td>
+<td>{{ x.issue_description or '-' }}</td>
+<td>
+{% if x.photo_filename %}
+<a href="{{ url_for('uploaded_file', filename=x.photo_filename) }}" target="_blank">
+<img src="{{ url_for('uploaded_file', filename=x.photo_filename) }}" alt="Damage photo" class="thumb">
+</a>
+{% else %}
+-
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

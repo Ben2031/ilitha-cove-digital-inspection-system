@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #F7F3EA;
+  color: #1A1A1A;
+}
+
+header {
+  background-color: #F7F3EA;
+  border-bottom: 3px solid #1A1A1A;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #1A1A1A;
+  text-transform: uppercase;
+}
+
+header nav a {
+  color: #1A1A1A;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 30px;
+  font-size: 15px;
+}
+
+header nav a:hover {
+  color: #4A90C2;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.container > p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 50px;
+}
+
+.alert {
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.hero {
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.cards .card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 40px 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cards .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  color: inherit;
+}
+
+.cards .card h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #1A1A1A;
+}
+
+.cards .card p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+form {
+  max-width: 700px;
+  margin: 40px auto;
+  background: #FFFFFF;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  text-align: left;
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+form input, form select, form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+}
+
+form button {
+  margin-top: 25px;
+  background-color: #1A1A1A;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+form button:hover {
+  background-color: #4A90C2;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+table th {
+  background-color: #1A1A1A;
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+table tr:hover {
+  background-color: #F7F3EA;
+}
+/* ===== Mobile Responsive Design ===== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+  }
+
+  header nav {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  header nav a {
+    margin-left: 0;
+    font-size: 14px;
+  }
+
+  .container {
+    margin: 30px auto;
+    padding: 0 16px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 25px;
+  }
+
+  .cards .card {
+    padding: 28px 20px;
+  }
+
+  form {
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  form input, form select, form textarea {
+    padding: 12px;
+    font-size: 16px; /* prevents auto-zoom on iOS */
+  }
+
+  form button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  table th, table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  header .brand {
+    font-size: 18px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .container > p {
+    font-size: 14px;
+  }
+}
+/* Radio pill buttons */
+.radio-group {
+  margin-top: 14px;
+}
+
+.radio-label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.pill-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  position: relative;
+}
+
+.pill input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.pill span {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1.5px solid #ddd;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.pill input[type="radio"]:checked + span {
+  background-color: #1A1A1A;
+  color: #fff;
+  border-color: #1A1A1A;
+}
+
+.pill:hover span {
+  border-color: #4A90C2;
+}
+
+.item {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.item strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.thumb:hover {
+  transform: scale(1.05);
+}
+.pdf-btn {
+  display: inline-block;
+  background-color: #1A1A1A;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.pdf-btn:hover {
+  background-color: #4A90C2;
+}

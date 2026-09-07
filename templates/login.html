@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Login</h1>
+<form method="post" class="form" style="max-width: 400px;">
+<input type="hidden" name="next" value="{{ next }}">
+<label>Username<input required name="username" autofocus></label>
+<label>Password<input required type="password" name="password"></label>
+<button type="submit">Log In</button>
+</form>
+{% endblock %}
